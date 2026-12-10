@@ -11,7 +11,9 @@ module.exports = {
   FONT_URL: process.env.NEXT_PUBLIC_FONT_URL || [
     // 'https://npm.elemecdn.com/lxgw-wenkai-webfont@1.6.0/style.css',
     'https://fonts.googleapis.com/css?family=Bitter:300,400,700&display=swap',
-    'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap',
+    // 更纱黑体（Sarasa UI SC）中文，按字符分包，文件放在本站 public/fonts 下，国内访问不依赖第三方 CDN
+    '/fonts/sarasa-ui-sc/400/result.css',
+    '/fonts/sarasa-ui-sc/700/result.css',
     'https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;700&display=swap',
     'https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@300&display=swap'
   ],
@@ -24,6 +26,7 @@ module.exports = {
   FONT_SANS: [
     // '"LXGW WenKai"',
     '"Cascadia Code"',
+    '"Sarasa UI SC"',
     '"PingFang SC"',
     '-apple-system',
     'BlinkMacSystemFont',
