@@ -15,7 +15,8 @@ module.exports = {
     '/fonts/sarasa-ui-sc/400/result.css',
     '/fonts/sarasa-ui-sc/700/result.css',
     'https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;700&display=swap',
-    'https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@300&display=swap'
+    // Cascadia Code 英文字体（300 细体），同样放在本站 public/fonts 下
+    '/fonts/cascadia-code/300.css'
   ],
 
   // 字体优化配置
