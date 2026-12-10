@@ -64,8 +64,8 @@ const noAuthMiddleware = async (req: NextRequest, ev: any) => {
  * 鉴权中间件
  */
 const authMiddleware = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
-  ? clerkMiddleware((auth, req) => {
-      const { userId } = auth()
+  ? clerkMiddleware(async (auth, req) => {
+      const { userId } = await auth()
       // 处理 /dashboard 路由的登录保护
       if (isTenantRoute(req)) {
         if (!userId) {
@@ -78,7 +78,8 @@ const authMiddleware = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
 
       // 处理管理员相关权限保护
       if (isTenantAdminRoute(req)) {
-        auth().protect(has => {
+        // Clerk v6 的类型不再允许在服务端检查系统权限（org:sys_*），这里保留原有判断逻辑，仅绕过类型限制
+        await auth.protect((has: any) => {
           return (
             has({ permission: 'org:sys_memberships:manage' }) ||
             has({ permission: 'org:sys_domains_manage' })

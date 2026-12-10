@@ -67,7 +67,7 @@
   },
   "dependencies": {
     "@clerk/localizations": "^3.37.9",
-    "@clerk/nextjs": "^5.7.6",
+    "@clerk/nextjs": "^6.39.11",
     "@headlessui/react": "^1.7.19",
     "@next/bundle-analyzer": "^15.5.29",
     "@notionhq/client": "^2.2.15",
@@ -77,7 +77,6 @@
     "@vercel/functions": "^3.10.1",
     "algoliasearch": "^4.25.2",
     "axios": "^1.20.0",
-    "critters": "^0.0.23",
     "feed": "^4.2.2",
     "gsap": "^3.15.0",
     "ioredis": "^5.11.1",
@@ -145,14 +144,18 @@
     "js-cookie": "^3.0.7",
     "lodash": "^4.18.1",
     "picomatch": "^2.3.2",
-    "qs": "^6.15.2",
-    "tmp": "^0.2.6",
+    "qs": "^6.17.2",
+    "tmp": "^0.2.7",
     "uuid": "^11.1.1",
     "postcss": "^8.5.29",
     "nanoid": "^3.3.18",
     "source-map-js": "^1.2.2",
     "sharp": "^0.35.5",
-    "webpack-bundle-analyzer/ws": "^7.5.11"
+    "webpack-bundle-analyzer/ws": "^7.5.15",
+    "follow-redirects": "^1.16.3",
+    "cross-spawn": "^7.1.2",
+    "**/@vercel/cli-config/zod": "^4.6.7",
+    "**/@typescript-eslint/typescript-estree/minimatch": "^9.0.9"
   },
   "bugs": {
     "url": "https://github.com/notionnext-org/NotionNext/issues",

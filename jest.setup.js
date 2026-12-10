@@ -187,3 +187,20 @@ afterEach(() => {
     document.head.innerHTML = ''
   }
 })
+
+// @clerk/nextjs v6 在加载时会引入服务端代码（依赖全局 Request），jsdom 测试环境里没有，
+// 单元测试也不涉及登录功能，这里用一个轻量的替身
+jest.mock('@clerk/nextjs', () => {
+  const passthrough = ({ children }) => children ?? null
+  const stub = {
+    __esModule: true,
+    ClerkProvider: passthrough,
+    SignedIn: () => null,
+    SignedOut: passthrough,
+    useUser: () => ({ isLoaded: true, isSignedIn: false, user: null }),
+    useAuth: () => ({ isLoaded: true, isSignedIn: false, userId: null })
+  }
+  return new Proxy(stub, {
+    get: (target, prop) => (prop in target ? target[prop] : () => null)
+  })
+})
